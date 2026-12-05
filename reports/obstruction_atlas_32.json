@@ -1,0 +1,367 @@
+{
+  "version": "1.1.0",
+  "total_obstructions": 32,
+  "b2_capp_obstructions": 20,
+  "metacomplexity_obstructions": 12,
+  "r4_r5_gate_status": "BLOCKED_NO_SURVIVOR_ALL_REFUTED",
+  "open_frontier_claims": {
+    "B2_SUPERLINEAR_CAPP_OMEGA_N": "OPEN",
+    "MCSP_NP_HARD": "OPEN",
+    "MAGNIFICATION_THRESHOLD": "OPEN",
+    "P_NEQ_NP": "OPEN"
+  },
+  "entries": [
+    {
+      "id": "F1",
+      "name": "Dickson + treewidth separators",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "dickson_quadratic",
+        "treewidth_separator",
+        "low_degree_normal_form"
+      ],
+      "failure_cause": "Dies on SPARSE_MQ_CONJUNCTION_TRAP and expander graphs where treewidth = Omega(n)."
+    },
+    {
+      "id": "F2",
+      "name": "LLL / Macaulay algebraic on LWE smoothing window",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "lll_lattice",
+        "macaulay_grobner",
+        "lwe_smoothing_window"
+      ],
+      "failure_cause": "Noise in smoothing window B>=8, q=65 destroys lattice structure and explodes Grobner degree."
+    },
+    {
+      "id": "F3",
+      "name": "Large natural properties in SIZE(1)",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "natural_property_large",
+        "blackbox_truth_table",
+        "size_1_predicate"
+      ],
+      "failure_cause": "Blocked by Razborov-Rudich Natural Proofs and Krajicek PRG barrier."
+    },
+    {
+      "id": "F4",
+      "name": "Razborov-Smolensky GF(2) probabilistic polynomials on R_alpha",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "anf_gf2_polynomial",
+        "razborov_smolensky",
+        "low_degree_approx"
+      ],
+      "failure_cause": "Saturates ANF degree 11-12 and >1100 monomials vs 2^{0.15n} Williams threshold."
+    },
+    {
+      "id": "F5",
+      "name": "Pure local branching over Valiant cuts",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "local_gate_elimination",
+        "valiant_cut_branching",
+        "scalar_leaf_sum"
+      ],
+      "failure_cause": "Disjoint partition sum |S_alpha| = 2^n prevents M > 0 without O(1)-leaf block counting."
+    },
+    {
+      "id": "F6",
+      "name": "and_fanout_cascade + b2AffineAndRun",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "and_fanout_cascade",
+        "f2_affine_branch_per_and",
+        "valiant_and_depth_cut"
+      ],
+      "failure_cause": "Falsified in Audit-Cycle with M_unif in [-0.392, -0.287] for n=10..16 because A_res > n."
+    },
+    {
+      "id": "C0_OR_TREE_XOR_AND",
+      "name": "OR_tree(XOR(v_i, v_{i+1}) AND z_i) obstruction",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "measure_2n_8A_4X",
+        "constant_only_branching",
+        "deg2_xor_cycle"
+      ],
+      "failure_cause": "Under 4X weight and constant-only branching, yields (10,10)/(10,22) drops violating (28,29)."
+    },
+    {
+      "id": "F7_P1",
+      "name": "P1 Clifford+CCZ shared-wire stabilizer-rank CAPP",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "shared_wire_stabilizer_rank",
+        "clifford_ccz_phase",
+        "gf2_gauss_sum"
+      ],
+      "failure_cause": "Exact vertex-cover stabilizer rank yields K_stab>=131072 (M_stab<=-0.0625) on layered_and_xor_expander at n=16."
+    },
+    {
+      "id": "F8_P2",
+      "name": "P2 White-box cellular sheaf H^1 invariant",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "nonuniform_stalks",
+        "cellular_sheaf_h1",
+        "whitebox_dag_cohomology"
+      ],
+      "failure_cause": "Exact Euler collapse (H^1 - H^0 = dim(C^1) - dim(C^0), residual=0) and ActiveCounterexampleFalsifier broke semantic invariance (+8 in H^1 under neutral XOR padding)."
+    },
+    {
+      "id": "F9_P3",
+      "name": "P3 Catalytic frontier-DP memoization",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "catalytic_frontier_dp",
+        "ensemble_amortization",
+        "shared_cone_memoization"
+      ],
+      "failure_cause": "Relapsed into F1 treewidth wall on goldreich_nc0_prg at n=16: max_dp_states=65536, ops_total=1996240, M_amort=-0.3081."
+    },
+    {
+      "id": "F10_P3b",
+      "name": "P3b Bipartition (x_L, x_R) FWHT / crossing-signature amortization",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "fwht_algebraic_convolution",
+        "bipartition_xl_xr",
+        "crossing_signature_hist"
+      ],
+      "failure_cause": "Expander bipartition induces l_unique_sigs=256 x r_unique_sigs=256 -> ops_total=4133632 (M_fwht=-0.3737) on goldreich_nc0_prg at n=16."
+    },
+    {
+      "id": "F11_P4",
+      "name": "P4 Real Fourier-Walsh l1-truncated Approx-CAPP (+-1/6)",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "real_quasiprobability_capp",
+        "fourier_walsh_approx",
+        "l1_extent_truncation"
+      ],
+      "failure_cause": "Real Fourier spectral truncation failed +-1/6 CAPP or slope <0.95: worst abs_error=0.496094 on adversarial_bent_cross_ip2 (n=16, k_cap=512, max_slope=0.301)."
+    },
+    {
+      "id": "F12_P5",
+      "name": "P5 Composite-ring Z_6 bipartition + rectangular MatMul CAPP",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "rectangular_matmul_batch",
+        "composite_ring_z6_encoding",
+        "non_f2_algebraic_capp"
+      ],
+      "failure_cause": "Cross-bipartition rank saturates at tau_rect=1.0 >> 0.321334 (Alman-Williams threshold) on high_tw_and_xor_expander at n=16 (ideal_fastmm_exp=1.0, max_ols_slope=1.1115)."
+    },
+    {
+      "id": "F13_P6",
+      "name": "P6 Semantic-rewrite-invariant Fourier Spectral Entropy (O2)",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "boolean_spectral_entropy",
+        "semantic_rewrite_invariant",
+        "williams_o2_o3"
+      ],
+      "failure_cause": "Survived neutral XOR padding (delta=0.0), but FAILED LWE Natural Proofs barrier (passes_barrier=False, Fisher p=1.444e-12) and failed usefulness on linear-size nonlinear expanders: mean normalized entropy at n=12 is 0.9092 > 0.75 (indistinguishable from pseudorandom truth tables)."
+    },
+    {
+      "id": "F14_P7_BOUNDARY",
+      "name": "P7 Quantified Derandomization (<= B(n) exceptions)",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "quantified_derandomization",
+        "deterministic_hitting_set",
+        "exception_frontier_bn"
+      ],
+      "failure_cause": "Trivial black-box pigeonhole baseline: evaluating 2B(n)+1 inputs achieves slope ~ gamma (0.8664 at gamma=0.75) without beating B(n). Mandatory R3 anti-baseline guard for Cycle 4+: reject any quantified derandomization solver unless ols_slope_alpha_hat < gamma - 0.10 (strictly sub-pigeonhole)."
+    },
+    {
+      "id": "F15_P8_BOUNDARY",
+      "name": "P8 Uniform/Succinct Block-DAG CAPP (O3)",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "block_dag_canonicalization",
+        "uniform_succinct_circuit",
+        "easy_witness_o3"
+      ],
+      "failure_cause": "Disjoint repeated blocks (slope 0.2034) conflated block repetition with P-uniformity and collapsed to Frontier-DP (slope 1.0855) on high-treewidth expanders. Mandatory R3 anti-baseline guard for Cycle 4+: benchmark on explicit P-uniform expanders (O(1) description, Omega(n) treewidth, e.g. Margulis-Gabber-Galil nonlinear DAG), never disjoint repeated blocks."
+    },
+    {
+      "id": "F16_P9_BOUNDARY",
+      "name": "P9 Seeded Affine Switching on AND-depth 2",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "non_tautological_promise",
+        "affine_restriction_switching",
+        "and_depth2_collapse"
+      ],
+      "failure_cause": "Seeded 64-sample Monte Carlo (slope 0.6192) is disguised BPP sampling (vulnerable to an adversary fixing output on the 64 sampled points -> err=1.0). Mandatory R3 anti-baseline guard for Cycle 4+: forbid seeded Monte Carlo in CAPP; every estimator must be strictly deterministic or survive an active adversary that queries its sampled points."
+    },
+    {
+      "id": "F17_P10",
+      "name": "P10 White-box sub-pigeonhole quantified derandomizer",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "sub_pigeonhole_guard",
+        "nonlinear_exception_adversary",
+        "whitebox_literal_pruning"
+      ],
+      "failure_cause": "Failed strict sub-pigeonhole guard (alpha < gamma - 0.10) on nonlinear quantified adversary: gamma=0.50 -> alpha=0.6155, gamma=0.75 -> alpha=0.8411."
+    },
+    {
+      "id": "F18_P11",
+      "name": "P11 Deterministic small-bias generator on AND-depth 2",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "zero_rng_capp",
+        "active_query_adversary",
+        "explicit_small_bias_generator"
+      ],
+      "failure_cause": "Defeated by active query-set adversary at n=16: true_p=0.999832, p_hat=0.0, abs_error=0.999832 >> 1/6."
+    },
+    {
+      "id": "F19_P12",
+      "name": "P12 Symbolic sub-DAG compression on explicit P-uniform Margulis expander",
+      "domain": "B2_CAPP",
+      "mechanism_tags": [
+        "subdag_hash_consing",
+        "margulis_p_uniform_expander",
+        "o1_description_high_tw"
+      ],
+      "failure_cause": "P-uniform O(1)-description Margulis nonlinear expander resists hash-consing (dedup_gates=79/79 at n=16) and saturates Frontier-DP with ols_slope_alpha_hat=1.1119 >= 0.95."
+    },
+    {
+      "id": "MF1_M1",
+      "name": "M1 Global Bipartition-ANF GapMCSP Invariant",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "choprs_locality_oracle_break",
+        "gap_mcsp_superlinear_probe",
+        "global_circuit_topology_invariant"
+      ],
+      "failure_cause": "Rejected by Razborov-Rudich largeness / hardened LWE-PRG barrier (uniform_rate=1.0, passes_hardened_barrier=False) or CHOPRS locality=True, gap_sep=False."
+    },
+    {
+      "id": "MF2_M2",
+      "name": "M2 Non-Local Global-Checksum Total 3-SAT -> GapMCSP Reduction",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "exact_min_b2_gap_verification",
+        "nonlocal_3sat_embedding",
+        "total_mcsp_dont_care_closure"
+      ],
+      "failure_cause": "GAP_COLLAPSED_BY_TOTAL_CLOSURE: non-local total filler cleared Hirahara-Watanabe locality (1.000) but inflated SAT B_2 sizes (n=3 SAT=1..4 vs UNSAT=1..4; n=4 SAT>4: 14/20)."
+    },
+    {
+      "id": "MF3_M3",
+      "name": "M3 Time-Bounded Kt Symmetry-of-Information Probe on Hard Circuit Traces",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "hard_circuit_trace_coupling",
+        "kt_symmetry_of_information",
+        "time_bounded_kolmogorov_defect"
+      ],
+      "failure_cause": "No scaling-stable Delta_SoI coupling anomaly survived permutation-shuffled nulls across L in {64, 128, 256} for goldreich_nc0_prg, margulis_p_uniform_nonlinear_expander, or sparse_mq_logdepth."
+    },
+    {
+      "id": "MF4_M4",
+      "name": "M4 Metacircuit Cross-Cut Expansion Phi(D)",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "compressed_b2_adversary",
+        "local_oracle_collapse_ratio",
+        "metacircuit_cross_cut_phi_d"
+      ],
+      "failure_cause": "METACIRCUIT_CHOPRS_CLEARED_BUT_CIRCUIT_DEPENDENT_ONLY: Phi(D) genuinely collapsed under LocalOracleB2Circuit (clearing CHOPRS without the Audit-Cycle table-largeness fallacy), but it measures the topology of a given circuit D rather than proving a circuit-independent lower bound > N across all B_2 GapMCSP deciders (phi_compressed=1.0 <= N=16)."
+    },
+    {
+      "id": "MF5_M5",
+      "name": "M5 Poly-Time Affine-Global Witness-Preserving Total Reduction on Exact n=4 Oracle",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "npn222_exact_65536_oracle",
+        "unique_sat_vs_near_unsat",
+        "witness_preserving_affine_closure"
+      ],
+      "failure_cause": "GAP_COLLAPSED_ON_EXACT_N4_ADVERSARY: poly-time non-local reduction cleared Hirahara-Watanabe (0.971 >= 0.50) but failed to separate unique-SAT (2..7, mean=5.03) from near-SAT UNSAT (2..7, mean=5.13) on the exact 65,536-function n=4 oracle."
+    },
+    {
+      "id": "MF6_M6",
+      "name": "M6 Exact-B2 Conditional SoI & Hirahara Direct Product Generator Probe (Zero LZ77)",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "exact_b2_conditional_bfs",
+        "hirahara_direct_product_generator",
+        "zero_lz77_metacomplexity"
+      ],
+      "failure_cause": "NO_HARD_PRG_EXACT_B2_SOI_ANOMALY: Exact B_2 conditional BFS (zero LZ77) confirmed s*(x|x)=0 (Layer D PASS) and exact MCSP distinction of easy-circuit DPG (adv=0.700), but found no statistically significant exact-B_2 SoI anomaly on coupled hard-circuit sub-cubes vs shuffled nulls."
+    },
+    {
+      "id": "MF7_M7",
+      "name": "M7 Semantic Neciporuk & KW-Rank Invariants on 65,536-bit GapMCSP_16",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "kw_communication_rank_mcsp16",
+        "semantic_invariance_guard",
+        "semantic_neciporuk_65536"
+      ],
+      "failure_cause": "SEMANTIC_NECIPORUK_FORMULA_BOUND_ONLY_CHOPRS_LOCALIZABLE_FOR_B2_DAG: GapMCSP16[3,6] Neciporuk=9.5507 (vs F_loc=4.0), GapMCSP16[4,7] Neciporuk=7.585, max_sens=16; while semantically invariant (immune to M4 syntactic trap), Neciporuk and sensitivity do not yield an unconditional superlinear B_2 DAG lower bound breaking CHOPRS."
+    },
+    {
+      "id": "MF8_M8",
+      "name": "M8 Randomized Single-Bit Masking & Adaptive XOR-Peeling on Exact n=4 Oracle",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "adaptive_turing_circuit_peeler",
+        "randomized_witness_masking",
+        "search_to_decision_mcsp4"
+      ],
+      "failure_cause": "RANDOMIZED_SINGLE_BIT_SUPPRESSION_TOO_WEAK_AND_NON_XOR_PEELER_STALLS: 8a gap=0.1300 (p=0.0923); 8b XOR-peeling rate drops on AND-dominated circuits (s=2:0.2667, s=3:0.1, s=4:0.0333)."
+    },
+    {
+      "id": "MF9_M9",
+      "name": "M9 Clean GL(4, F_2) Hirahara DPG & MCSP Next-Bit Learner",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "distinguisher_to_learner_bridge",
+        "next_bit_mcsp_learner_curve",
+        "strict_gl4_anti_singularity"
+      ],
+      "failure_cause": "CLEAN_GL4_CONFIRMED_AND_LEARNER_PHASE_TRANSITION_MAPPED: Strict GL(4, F_2) eliminated the Audit-Cycle singularity artifact (hard_f7_accept=0.155, easy_f2_accept=0.835); MCSP next-bit learner reconstructs easy circuits (s=2:1.0, s=3:0.8469, s=4:0.7453) but fails on maximal s=7 circuits (0.0617, adv=-0.4383)."
+    },
+    {
+      "id": "MF10_M10",
+      "name": "M10 True Yao Hybrid on Hirahara DPG (Boolean-Only MCSP_tau)",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "dpg_gl4_suffix_randomization",
+        "forbid_hamming1_integer_cheat",
+        "yao_hybrid_boolean_mcsp_bit"
+      ],
+      "failure_cause": "YAO_HYBRID_BOOLEAN_MCSP_INSUFFICIENT_SIGNAL_AT_S4: s=2:0.6125 (p=0.078354), s=3:0.6375 (p=0.043285), s=4:0.4875 (p=1.0), s=7:0.45 (no_spurious_inversion=True)."
+    },
+    {
+      "id": "MF11_M11",
+      "name": "M11 Adaptive Structural AND-Gate Learner from ExactB2MCSPOracleN4",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "adversarial_npn_learner",
+        "exact_tt_verified_synthesis",
+        "mcsp_guided_and_or_inversion"
+      ],
+      "failure_cause": "COLLAPSED_UNDER_STRICT_BOOLEAN_MCSP_WITHOUT_TABLE_SHORTCUT: Post-audit removal of direct s<=2 table enumeration and raw integer min_b2_size collapsed M11 to s=2:0.4333 (MF8=0.2667), s=3:0.2333, s=4:0.0667 (adv_npn=0.0), s=5:0.0 (adv_npn=0.0)."
+    },
+    {
+      "id": "MF12_M12",
+      "name": "M12 Z3 Partial MCSP* Don't-Care Frontier Gadget (OOS Audit)",
+      "domain": "METACOMPLEXITY_MCSP_KT",
+      "mechanism_tags": [
+        "exact_2_to_16rho_lookup",
+        "oos_unique_sat_vs_near_unsat",
+        "z3_partial_mcsp_star_gadget"
+      ],
+      "failure_cause": "NO_OOS_STRICT_SEPARATION_IN_RHO_0_TO_0_5: Non-local poly-time gadget cleared Hirahara-Watanabe (1.000 >= 0.50), but out-of-sample unique-SAT and near-UNSAT partial B_2 sizes overlapped across all rho in {0, 1/16, 2/16, 4/16, 6/16, 8/16} (critical_rho_star=None; increasing rho lowers both SAT and UNSAT partial complexity symmetrically without an Ilango-style multi-variable block-encoding gadget)."
+    }
+  ]
+}

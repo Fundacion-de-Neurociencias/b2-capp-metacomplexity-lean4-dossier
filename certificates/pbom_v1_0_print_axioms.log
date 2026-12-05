@@ -1,0 +1,26 @@
+'CoResearcher.TC0CAPP.Schnorr.schnorr_t2_b2_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.LinearSAT.b2LocalSolve_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.LinearSAT.b2LocalSolve_leaves_sq_le_pow2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CoResearcher.TC0CAPP.LinearSAT.b2LocalSolve_leaves_c19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.ValiantDepth.valiant_depth_and_cone_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'B2Sigma3.b2_to_sigma3_valiant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F2Affine.evalAffineSum_echelon' depends on axioms: [propext, Quot.sound]
+'B2Hybrid205.arith_beats_2n' depends on axioms: [propext]
+'B2Hybrid205.arith_beats_205n' depends on axioms: [propext]
+'B2Hybrid205.b2WeightedLocalRun_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B2Hybrid205.b2HybridCapp205_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B2Hybrid205.b2HybridCapp205_beats_2n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B2Hybrid205.b2HybridCapp205_beats_205n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ValiantWilliams.valiant_capp_cost_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilliamsTransfer.valiant_residual_to_global_capp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilliamsTransfer.williams_valiant_circuit_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'B2CampaignObstructions.p4_b2circuit_parseval_capp_obstruction' depends on axioms: [propext, Quot.sound]
+'B2CampaignObstructions.adr180_branching_29_19_strict_contraction' depends on axioms: [propext, Quot.sound]
+'CoResearcher.TC0CAPP.zak_lazy_nondeterministic_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.decodeProgram_encodeProgram' depends on axioms: [propext, Quot.sound]
+'WilliamsTransfer.zak_nondeterministic_time_hierarchy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WilliamsTransfer.williams_valiant_circuit_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

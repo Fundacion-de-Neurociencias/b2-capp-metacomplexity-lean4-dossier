@@ -1,0 +1,6 @@
+name = "tc0_capp_public"
+defaultTargets = ["tc0_capp"]
+
+[[lean_lib]]
+name = "tc0_capp"
+globs = ["tc0_capp.*"]

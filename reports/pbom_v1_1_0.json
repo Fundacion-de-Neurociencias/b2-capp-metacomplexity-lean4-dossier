@@ -1,0 +1,199 @@
+{
+  "release": "v1.1.0-tc0-capp-consolidated",
+  "lean_toolchain": "leanprover/lean4:v4.35.0",
+  "mathlib_dependency": false,
+  "total_modules": 26,
+  "total_lines": 14565,
+  "exact_n4_mcsp_oracle_sha256": "fd27190b40cde332c3e06ce0a99293eed6715d721d69a3b9348395c1fb5b0349",
+  "obstruction_atlas_total": 32,
+  "open_frontier_claims": {
+    "B2_SUPERLINEAR_CAPP_OMEGA_N": "OPEN",
+    "MCSP_NP_HARD": "OPEN",
+    "MAGNIFICATION_THRESHOLD": "OPEN",
+    "P_NEQ_NP": "OPEN"
+  },
+  "modules": [
+    {
+      "module": "tc0_capp.B2CampaignObstructions",
+      "path": "lean/tc0_capp/B2CampaignObstructions.lean",
+      "lines": 159,
+      "sha256": "db09746795a6fcccc55ad5f2fd35f4f2e54a6f2c2900ba01cff58d93a9b98fb2",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2CircuitDAG",
+      "path": "lean/tc0_capp/B2CircuitDAG.lean",
+      "lines": 503,
+      "sha256": "b17c5d43fc2a2925a31d3f4d32b33f641e92466206c2ceda78733c83cf68bea5",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2HybridCAPP205",
+      "path": "lean/tc0_capp/B2HybridCAPP205.lean",
+      "lines": 813,
+      "sha256": "5bb120a34a3856e4a0684599a47e7938ed6df1fae9c594759e89e602521167b1",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2HybridCAPP205Spec",
+      "path": "lean/tc0_capp/B2HybridCAPP205Spec.lean",
+      "lines": 117,
+      "sha256": "a1f9f2dbe33c2102726351b7a261b8431903fbe81578a9846a21da0744ed1e80",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2LinearCAPP21",
+      "path": "lean/tc0_capp/B2LinearCAPP21.lean",
+      "lines": 138,
+      "sha256": "c5fb834ca1732904f241ac3a1bb69dcdbc8dc875026a103026b277f32c6442bd",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2LinearCAPPSpec",
+      "path": "lean/tc0_capp/B2LinearCAPPSpec.lean",
+      "lines": 35,
+      "sha256": "7364ef7c992a543d84ba4e7e9b172797a3d876986a27a7acbf38fba32b89293b",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2LowerBound25n",
+      "path": "lean/tc0_capp/B2LowerBound25n.lean",
+      "lines": 2008,
+      "sha256": "8804189c3a418e977f3b1e962d5ebb942f0fb71066f9e25a9f0398554f63d9f2",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2MCSPBridge",
+      "path": "lean/tc0_capp/B2MCSPBridge.lean",
+      "lines": 88,
+      "sha256": "3b42e5b9028d385161285e6a3286ab3404a661009832197b9e6e87ea53ad3090",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2MCSPLearningBridge",
+      "path": "lean/tc0_capp/B2MCSPLearningBridge.lean",
+      "lines": 115,
+      "sha256": "7a951cb017f1d7ebf707029c3d350dba7ca2bf698f1e5a41d9d39254eb217311",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2MCSPSpec",
+      "path": "lean/tc0_capp/B2MCSPSpec.lean",
+      "lines": 116,
+      "sha256": "0b418a52c28f989fcce7527ce64df4d54e405a926161f376245eab12b7c801a7",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2SchnorrLowerBound",
+      "path": "lean/tc0_capp/B2SchnorrLowerBound.lean",
+      "lines": 1113,
+      "sha256": "b4cab2892c5e41529202951fbcd0af6b13df9984599bb5de6b9bfacddf526c86",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2ValiantDepthReduction",
+      "path": "lean/tc0_capp/B2ValiantDepthReduction.lean",
+      "lines": 1086,
+      "sha256": "b5ce9174c6fcc13e2614526d4a597293c431db0489228744497eb7e616278174",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2ValiantSigma3Bridge",
+      "path": "lean/tc0_capp/B2ValiantSigma3Bridge.lean",
+      "lines": 587,
+      "sha256": "b0947bf68c4dc8cbeee9ee791773dfaa568cac96cbd8bf30a977e43da6bff66f",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2ValiantSigma3Spec",
+      "path": "lean/tc0_capp/B2ValiantSigma3Spec.lean",
+      "lines": 38,
+      "sha256": "8f7a6845bc3d08511d1d988c7c9fe217d405df4a47edee36936bfe9102e6a4b6",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2WeightedLocal",
+      "path": "lean/tc0_capp/B2WeightedLocal.lean",
+      "lines": 409,
+      "sha256": "79c20f2fef6adf14d107804d1e53cbc8343124bcde2a95c944bf305ad5ba9abe",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2WeightedLocal6Bound",
+      "path": "lean/tc0_capp/B2WeightedLocal6Bound.lean",
+      "lines": 2844,
+      "sha256": "bf730b76552c9d4e193e67039dc28f5a22bb554cceb86014fc1be5cef77bce84",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.B2WeightedLocal6Case",
+      "path": "lean/tc0_capp/B2WeightedLocal6Case.lean",
+      "lines": 2878,
+      "sha256": "167eafaa8bdcf3666d2bade9bd7bd032debedc682b9eccbd77fc2b7e4e3f1ee4",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.F2AffineCount",
+      "path": "lean/tc0_capp/F2AffineCount.lean",
+      "lines": 222,
+      "sha256": "c5c4a6abfd6f122a435dfbd78cc67f8953dd517022a6a9608c69ee18e6c1f882",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.F2AffineCountSpec",
+      "path": "lean/tc0_capp/F2AffineCountSpec.lean",
+      "lines": 36,
+      "sha256": "7199c70fd5f73db93f2621701d54f93e2f8a989378ffc1d929c08d73c5e75f2c",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.MagnificationContractSpec",
+      "path": "lean/tc0_capp/MagnificationContractSpec.lean",
+      "lines": 58,
+      "sha256": "46510e8247a5c0bf3c512713fa4b9c18dabc1d0004ed18622cd1118e309cd32e",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.MagnificationTransfer",
+      "path": "lean/tc0_capp/MagnificationTransfer.lean",
+      "lines": 216,
+      "sha256": "9dc7c17e02e91719d494ee288c6e72d748fdac8cad4b812ca000a76fcd64ed9c",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.ValiantWilliamsBridge",
+      "path": "lean/tc0_capp/ValiantWilliamsBridge.lean",
+      "lines": 453,
+      "sha256": "250b304d46d9bac05c2bfb61937e042618c75d62a3a44bf90ccf5aa9851c4ab4",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.ValiantWilliamsContractSpec",
+      "path": "lean/tc0_capp/ValiantWilliamsContractSpec.lean",
+      "lines": 52,
+      "sha256": "ae299c2f76ffe8aab38b1dc65711b6f591a3c22712c5f45ba01f4765821b6174",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.WilliamsTransfer",
+      "path": "lean/tc0_capp/WilliamsTransfer.lean",
+      "lines": 56,
+      "sha256": "6a8141504b34d46bb84f4b9a1a0d268f78fe136e28c72cb2bb6e7a85d376958d",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.WilliamsTransferSpec",
+      "path": "lean/tc0_capp/WilliamsTransferSpec.lean",
+      "lines": 65,
+      "sha256": "3e7a75c63e42e6ccac99a5382b0477b06c2c90ab07c4e9f7435a32ae002c2a47",
+      "mathlib_dependency": false
+    },
+    {
+      "module": "tc0_capp.ZakLazyNondeterministicHierarchy",
+      "path": "lean/tc0_capp/ZakLazyNondeterministicHierarchy.lean",
+      "lines": 360,
+      "sha256": "a986d5cf3b720c52be3041a55fbe4cd9cd74d058e5b53d198f7ee2962bbedce9",
+      "mathlib_dependency": false
+    }
+  ]
+}

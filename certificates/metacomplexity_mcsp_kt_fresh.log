@@ -1,0 +1,51 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Host: mac_studio (M4 Max, ~/coresearcher-lean-work/lean/kernel-check)
+Date: 2026-12-04
+
+--- BUILD tc0_capp.B2MCSPSpec ---
+Built tc0_capp.B2MCSPSpec (177ms)
+Build completed successfully (3 jobs).
+
+--- BUILD tc0_capp.B2MCSPBridge ---
+Built tc0_capp.B2MCSPBridge (239ms)
+Build completed successfully (4 jobs).
+
+--- BUILD tc0_capp.MagnificationContractSpec ---
+Built tc0_capp.MagnificationContractSpec (154ms)
+Build completed successfully (4 jobs).
+
+--- BUILD tc0_capp.MagnificationTransfer ---
+Built tc0_capp.MagnificationTransfer (148ms)
+Build completed successfully (5 jobs).
+
+--- LEANCHECKER --FRESH tc0_capp.B2MCSPSpec ---
+real 25.90
+user 22.63
+sys 2.83
+exit_code 0
+
+--- LEANCHECKER --FRESH tc0_capp.B2MCSPBridge ---
+real 25.27
+user 22.52
+sys 2.79
+exit_code 0
+
+--- LEANCHECKER --FRESH tc0_capp.MagnificationContractSpec ---
+real 25.28
+user 22.52
+sys 2.82
+exit_code 0
+
+--- LEANCHECKER --FRESH tc0_capp.MagnificationTransfer ---
+real 25.77
+user 22.90
+sys 2.93
+exit_code 0
+
+--- PRINT AXIOMS ---
+'CoResearcher.TC0CAPP.MCSP.decodeOp_opCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.MCSP.evalWireList_encodeWireSeq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.MCSP.inMCSP_implies_kt_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.Magnification.choprs_locality_obstruction_init' depends on axioms: [propext, Quot.sound]
+'CoResearcher.TC0CAPP.Magnification.gap_mcsp_magnification_forces_nonlocal_measure_init' depends on axioms: [propext, Quot.sound]
+'CoResearcher.TC0CAPP.Magnification.magnification_gap_mcsp_to_circuit_lower_bound' depends on axioms: [propext]

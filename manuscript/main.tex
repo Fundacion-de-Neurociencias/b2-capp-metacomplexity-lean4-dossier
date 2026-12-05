@@ -1,0 +1,166 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\newcommand{\FloatBarrier}{\clearpage}
+
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.95}
+\renewcommand{\textfraction}{0.04}
+\renewcommand{\floatpagefraction}{0.85}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Zero-Mathlib Lean 4 Verification of Linear-Size Boolean Circuit Analysis, Metacomplexity Bridges, and a Constructive Atlas of Falsified Complexity Barriers},
+  pdfauthor={Manuel Menendez-Gonzalez}
+}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  backgroundcolor=\color{gray!5}
+}
+
+\title{Zero-Mathlib Lean 4 Verification of Linear-Size Boolean Circuit Analysis, Metacomplexity Bridges, and a Constructive Atlas of Falsified Complexity Barriers}
+
+\author{
+  Manuel Menendez-Gonzalez\thanks{Corresponding author: \texttt{menendezgmanuel@uniovi.es}}\\
+  \small Medicine Department, Oviedo University\\
+  \small Neurology Department, Hospital Universitario Central de Asturias\\
+  \small Instituto de Investigaci\'on Sanitaria del Principado de Asturias
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated theorem proving and agentic discovery pipelines applied to circuit complexity frequently suffer from subtle verification failures: uncompiled proof sketches, hidden axiom smuggling, syntactic proxy metrics that collapse under equivalent rewrites, or baseline illusions that mistake trivial combinatorial bounds for barrier-breaking advances. In this technical report we present a self-contained, zero-\texttt{Mathlib} Lean 4 (\texttt{v4.35.0}) formalization spanning 26 pure-\texttt{Init} modules (14,565 lines of code) independently replayed from an empty environment with \texttt{leanchecker --fresh} (zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only). On the unconditional side, the library establishes concrete $B_2$ directed acyclic graph (DAG) semantics, Schnorr's $2n - 3$ and $2.5n$ gate lower bounds, an exact $\#\mathrm{SAT}/\mathrm{CAPP}$ algorithm beating $2^n$ brute force for all $B_2$ DAGs of size $s \le 2.05n$, an internal pure-\texttt{Init} proof of the nondeterministic time hierarchy separation, a concrete $\mathrm{MCSP} \to K^t$ compression bridge, and an explicit $q = 4 < 8$ local-oracle witness instantiating the CHOPRS locality barrier without parametric assumptions. On the conditional side, it formalizes typed transfer contracts connecting Valiant--Williams depth reduction, Hardness Magnification, and self-referential $\mathrm{MCSP} \to \mathrm{Learning} \to \mathrm{CAPP}$ bridges while leaving all open frontiers ($\omega(n)$ circuit lower bounds, total $\mathrm{MCSP}$ $\mathrm{NP}$-hardness, Hardness Magnification threshold crossing, and $\mathrm{P} \neq \mathrm{NP}$) explicitly \texttt{OPEN}. Accompanying the formal library, we release an exact 65,536-function NPN-222 minimum $B_2$ circuit-size oracle for $n = 4$ and a reproducible atlas of 32 constructively falsified barrier-attack proposals---including a documented post-audit forensic downgrade of an apparent restricted-regime survivor---demonstrating how adversarial falsification gates prevent premature promotion of flawed complexity claims.
+\end{abstract}
+
+\section{Introduction}
+
+Progress on super-linear Boolean circuit lower bounds and metacomplexity problems such as the Minimum Circuit Size Problem ($\mathrm{MCSP}$) and time-bounded Kolmogorov complexity ($K^t$) is tightly constrained by formal barriers: Razborov--Rudich natural proofs~\cite{razborov1997}, cryptographic hardness assumptions, and the locality barrier for Hardness Magnification~\cite{choprs2020}. When AI-assisted search or automated reasoning pipelines are deployed against these questions, a distinct engineering hazard emerges alongside the mathematical barriers themselves: \emph{verification mirage}. Candidate invariants or algorithms routinely appear to beat exponential baselines on small instances because of treewidth collapse, syntactic dependence on a specific DAG representation, singular linear maps over $\mathbb{F}_2$, or hidden shortcuts that bypass the intended oracle model.
+
+Rather than claiming any breakthrough on open separation conjectures, this work adopts a radically conservative methodology. Every claim is partitioned strictly into three disjoint epistemic buckets:
+\begin{enumerate}
+  \item \textbf{Unconditional kernel-verified theorems} (\texttt{CONCRETE\_DOMAIN\_GROUNDED}, \texttt{cond = []}), replayed from an empty environment via \texttt{leanchecker --fresh} against Lean 4 \texttt{Init} alone with zero \texttt{Mathlib} dependency.
+  \item \textbf{Conditional transfer contracts} (\texttt{CONDITIONAL\_ON\_HYPOTHESES}), which type classical reductions (Valiant--Williams~\cite{valiant1977,williams2014}, Hardness Magnification~\cite{choprs2020}, and CIKK learning~\cite{cikk2016}) explicitly onto uninhabited frontier predicates.
+  \item \textbf{Constructively falsified obstructions}, logged in a permanent, reproducible atlas whenever an empirical candidate fails a barrier oracle, a planted-defect anti-mirage check, or a post-audit forensic inspection.
+\end{enumerate}
+
+The entire Lean 4 library, its cryptographic Proof Bill of Materials (PBOM), the exact 65,536-function $n = 4$ minimum $B_2$ circuit-size table, and the 32-entry falsification atlas are distributed as a standalone public verification repository that requires no external Lean packages and reproduces every kernel check via a single command.
+
+\section{Zero-Mathlib Lean 4 Architecture and Formal Results}
+
+All 26 transitive modules in \texttt{lean/tc0\_capp/} depend exclusively on Lean 4's core \texttt{Init} library (\texttt{leanprover/lean4:v4.35.0}, \texttt{autoImplicit := false}). Eliminating \texttt{Mathlib} shrinks the trusted computing base dramatically and permits clean-room replay via \texttt{lake env leanchecker --fresh} in approximately 25--27 seconds per root module on Apple Silicon hardware.
+
+\subsection{Core $B_2$ DAG Semantics, Lower Bounds, and Unconditional $2.05n$ CAPP}
+
+In \texttt{B2CircuitDAG.lean}, an $s$-gate Boolean circuit over the complete binary basis $B_2$ (all 16 binary operations \texttt{Bool -> Bool -> Bool}) on $n$ primary inputs is defined inductively as a topological wire sequence \texttt{B2WireSeq n s} with arbitrary fan-out and an output wire \texttt{out : Fin (n + s)}. Under this semantics, a zero-gate circuit computes an unnegated input projection (\texttt{zero\_gate\_eval\_is\_input}), while constants and negated inputs cost one gate.
+
+Building directly on \texttt{B2CircuitDAG}, the unconditional formal core establishes:
+\begin{itemize}
+  \item \textbf{Classical linear lower bounds:} Pure-\texttt{Init} proofs of Schnorr's $2n - 3$ bound (\texttt{B2SchnorrLowerBound.lean}, \texttt{schnorr\_t2\_b2\_lower\_bound}, \texttt{--fresh} 26.37\,s)~\cite{schnorr1974} and a $2.5n$ lower bound (\texttt{B2LowerBound25n.lean}).
+  \item \textbf{Unconditional exact $\#\mathrm{SAT}/\mathrm{CAPP}$ for $s \le 2.05n$:} Combining a 6-case weighted local branching recurrence ($\mu = 8A + 9X + 2n$, base $29/28$) in \texttt{B2WeightedLocal6Bound.lean} (2,844 LOC, \texttt{cond = []}) with affine-subspace counting (\texttt{F2AffineCount.lean}), \texttt{B2HybridCAPP205.lean} proves \texttt{b2HybridCapp205\_beats\_205n} unconditionally for every $B_2$ DAG of size $s \le 2.05n$, without treewidth or external hypotheses.
+  \item \textbf{Internal discharge of nondeterministic time hierarchy:} \texttt{ZakLazyNondeterministicHierarchy.lean} formalizes \v{Z}\'ak's lazy diagonalization~\cite{zak1983} in pure \texttt{Init} and discharges Block 1 (\texttt{zak\_nondeterministic\_time\_hierarchy}) directly inside \texttt{WilliamsTransfer.lean}.
+\end{itemize}
+
+\subsection{Concrete Metacomplexity Bridges and CHOPRS Locality Witness}
+
+Four modules extend \texttt{B2CircuitDAG} into metacomplexity without duplicating circuit definitions:
+\begin{itemize}
+  \item \textbf{Concrete $\mathrm{MCSP} \to K^t$ bridge (\texttt{B2MCSPSpec.lean}, \texttt{B2MCSPBridge.lean}):} Defines \texttt{truthTable}, \texttt{InMCSP}, \texttt{GapMCSPYes/No}, and a concrete step-bounded universal evaluator \texttt{evalB2Program} inducing \texttt{KtLe}. Theorem \texttt{inMCSP\_implies\_kt\_le} proves unconditionally (\texttt{cond = []}) that every $C : \texttt{B2Circuit n s}$ compiles to a program witnessing $\mathrm{KtLe}(s+1, \mathrm{circuitEncodingBound}(n, s) + \lfloor \log_2(s+1) \rfloor, \mathrm{truthTable}(C))$.
+  \item \textbf{Concrete $n = 3$ CHOPRS locality witness (\texttt{MagnificationTransfer.lean}):} Beyond the parametric locality obstruction, we prove two unconditional theorems (\texttt{cond = []}, axioms \texttt{[propext, Quot.sound]} only, zero \texttt{native\_decide}): \texttt{local\_oracle\_gate\_cardinality\_blowup} (injecting all $2^{2^q}$ functions on $q$ bits into size-1 $q$-local oracle circuits, contrasting with the $O(s \log(n+s))$ program bound of $B_2$ circuits) and \texttt{choprs\_concrete\_n3\_witness}, which constructs a concrete 5-gate, $q = 4$-local oracle circuit ($q = 4 < 8 = N$) accepting every \texttt{GapMCSPYes 3 0} table and rejecting every \texttt{GapMCSPNo 3 1} table, yielding \texttt{choprs\_locality\_obstruction\_concrete} without any external \texttt{hSmallOracle} parameter.
+  \item \textbf{Self-referential bridge (\texttt{B2MCSPLearningBridge.lean}):} Proves unconditionally (\texttt{small\_b2\_decider\_has\_short\_kt}) that any small $B_2$ decider for $\mathrm{GapMCSP}$ admits a short $K^t$ program, and conditionally types the CIKK--Williams triangle (\texttt{mcsp\_decider\_via\_learning\_to\_lower\_bound}) onto \texttt{WilliamsTransfer.williams\_valiant\_circuit\_lower\_bound}.
+\end{itemize}
+
+\begin{table}[!htb]
+\centering
+\caption{Selected root modules in the zero-\texttt{Mathlib} Lean 4 (\texttt{v4.35.0}) library, independently verified with \texttt{lake env leanchecker --fresh}.}
+\label{tab:lean_inventory}
+\small
+\begin{tabular}{@{}l r c l l@{}}
+\toprule
+Module (\texttt{lean/tc0\_capp/}) & LOC & \texttt{--fresh} & Literal \texttt{\#print axioms} & Status \\
+\midrule
+\texttt{B2CircuitDAG.lean} & 503 & Pass & \texttt{[propext, Quot.sound]} & Unconditional \\
+\texttt{B2SchnorrLowerBound.lean} & 1,113 & 26.37\,s & \texttt{[propext, Choice, Quot]} & Unconditional \\
+\texttt{B2WeightedLocal6Bound.lean} & 2,844 & 26.50\,s & \texttt{[propext, Choice, Quot]} & Unconditional \\
+\texttt{B2HybridCAPP205.lean} & 813 & Pass & \texttt{[propext, Choice, Quot]} & Unconditional \\
+\texttt{B2CampaignObstructions.lean} & 159 & 26.04\,s & \texttt{[propext, Quot.sound]} & Unconditional \\
+\texttt{ZakLazyNondeterministicHierarchy.lean} & 360 & Pass & \texttt{[propext, Quot.sound]} & Unconditional \\
+\texttt{B2MCSPBridge.lean} & 88 & 25.27\,s & \texttt{[propext, Choice, Quot]} & Unconditional \\
+\texttt{MagnificationTransfer.lean} & 216 & 26.03\,s & \texttt{[propext, Quot.sound]} & Uncond.\ / Cond. \\
+\texttt{B2MCSPLearningBridge.lean} & 115 & 26.29\,s & \texttt{[propext, Choice, Quot]} & Uncond.\ / Cond. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Exact $n = 4$ Minimum $B_2$ Circuit-Size Oracle}
+
+To eliminate truncation artifacts when auditing metacomplexity reductions and learning algorithms on 16-bit truth tables, we computed the exact minimum $B_2$ DAG gate count $s^*(f)$ for all $2^{16} = 65,536$ Boolean functions of $n = 4$ variables (\texttt{reports/b2\_exact\_mcsp\_n4\_npn222\_table.json}). Exploiting the 222 NPN equivalence classes (input permutations, input negations, and output negation) and normal-basis 5-operation synthesis ($a \land b$, $a \land \neg b$, $\neg a \land b$, $a \lor b$, $a \oplus b$), we ran two-pass exact NP-384-collapsed breadth-first search through $s = 6$ and verified explicit 7-gate witnesses for all 12 remaining NPN classes at $s = 7$. Under the \texttt{B2CircuitDAG} convention (4 unnegated inputs at $s = 0$; constants and negated inputs at $s = 1$), the resulting spectrum matches the known $B_2$ complexity distribution~\cite{knuth2011} exactly (Table~\ref{tab:n4_spectrum}).
+
+\begin{table}[!htb]
+\centering
+\caption{Exact minimum $B_2$ DAG circuit-size distribution across all 65,536 4-variable Boolean functions (222 NPN classes; 12/12 explicit $s = 7$ witnesses verified).}
+\label{tab:n4_spectrum}
+\small
+\begin{tabular}{@{}l r r r r r r r r r@{}}
+\toprule
+Exact size $s^*(f)$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & Total \\
+\midrule
+Function count & 4 & 66 & 456 & 2,474 & 10,624 & 24,184 & 25,008 & 2,720 & 65,536 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Constructive Atlas of 32 Falsified Complexity Barriers}
+
+Across eight autonomous discovery and falsification cycles, 32 distinct candidate mechanisms were evaluated against adversarial barrier oracles: a hardened cryptographic oracle (LWE at noise bounds $B = 8$ and $B = 16$ plus a 2-layer Goldreich nonlinear PRG, $N = 500$ samples), non-tautological Williams promise controls, a CHOPRS local-oracle barrier oracle, a Hirahara--Watanabe local-reduction Jacobian sensitivity filter, a semantic invariance guard across equivalent circuits $D_1 \equiv D_2$, a $GL(n, \mathbb{F}_2)$ full-rank anti-singularity guard, and a strict Boolean-only decision-bit oracle guard.
+
+Every single open-frontier candidate was constructively refuted and archived in \texttt{reports/obstruction\_atlas\_32.json}:
+\begin{itemize}
+  \item \textbf{20 $B_2$ CAPP / treewidth / structured-circuit obstructions (\texttt{F1--F19}, \texttt{C0}):} Including treewidth-separator collapse, neutral XOR padding inflating syntactic sheaf cohomology ($+8$ $H^1$ residual), Parseval $\ell_1$-truncation failure under non-tautological Williams promises, trivial black-box pigeonhole and seeded Monte Carlo baselines, and $O(1)$-description P-uniform Margulis nonlinear expanders resisting sub-DAG hash-consing (OLS slope $\hat{\alpha} = 1.1119 \ge 0.95$).
+  \item \textbf{12 metacomplexity obstructions (\texttt{MF1--MF12}):} Spanning table-level largeness (\texttt{MF1}, uniform accept rate $1.0$), witness-destroying total reductions (\texttt{MF2}, \texttt{MF5}), LZ77 text-compressor failure on algebraic PRGs (\texttt{MF3}), syntactic circuit-dependent measures (\texttt{MF4}), GF(2) singular-matrix artifacts in direct product generators (\texttt{MF6}, corrected from $0.555$ to $0.155$ under strict $GL(4, \mathbb{F}_2)$), formula-only semantic Ne\v{c}iporuk bounds on 65,536-bit $\mathrm{GapMCSP}_{16}$ (\texttt{MF7}, Ne\v{c}iporuk $9.55$ vs.\ local witness $4.00$), randomized single-bit masking and XOR-peeling stalls (\texttt{MF8}), boundary phase inversion in integer next-bit prediction (\texttt{MF9}: accuracy $100\%$ at $s^* = 2$ inverting to $6.17\%$ at $s^* = 7$), Boolean-only Yao hybrids (\texttt{MF10}: neutral $0.450$ at $s^* = 7$ but insufficient signal at $s^* = 4$), and out-of-sample Z3 partial $\mathrm{MCSP}^*$ don't-care sweeps across $\rho \in [0, 0.5]$ (\texttt{MF12}: symmetric decay from $5.30$ to $2.05$ with no strict separation).
+\end{itemize}
+
+\subsection{Forensic Case Study: Post-Audit Downgrade of \texttt{M11} to \texttt{MF11\_M11}}
+
+To illustrate why human-in-the-loop forensic auditing remains indispensable even in automated verification harnesses, we highlight candidate \texttt{M11} (an adaptive $B_2$ top-gate inversion learner queried against the exact $n = 4$ oracle). An initial run reported $100.0\%$ exact reconstruction at $s^* = 2$ using a mean of $1.0$ oracle query, $46.67\%$ at $s^* = 3$, and $30.00\%$ at $s^* = 4$, triggering a restricted-regime hold before formalization.
+
+Information-theoretic inspection immediately flagged an impossibility: distinguishing among 456 size-2 functions cannot occur in $1.0$ oracle query. Line-by-line audit confirmed two leaks: (i) a direct 2-gate truth-table enumeration shortcut bypassing the oracle at $s \le 2$, and (ii) sorting candidate residuals by the raw integer \texttt{min\_b2\_size} rather than the single Boolean decision bit $\mathrm{MCSP}_\tau$. Removing the direct table shortcut and enforcing strictly Boolean $\mathrm{MCSP}_\tau$ queries caused \texttt{M11} to collapse to $26.67\%$ at $s = 2$ (tied with baseline \texttt{MF8}), $16.67\%$ at $s = 3$, $3.33\%$ random / $0.00\%$ adversarial NPN at $s = 4$, and $0.00\%$ across both random and adversarial NPN instances at $s = 5$. Consequently, \texttt{M11} was downgraded to \texttt{MF11\_M11}, keeping the promotion gate at \texttt{BLOCKED\_NO\_SURVIVOR\_ALL\_REFUTED} with zero false survivors.
+
+\section{Discussion and Explicit Open Frontiers}
+
+Two conclusions follow from this consolidated record. First, pure-\texttt{Init} Lean 4 verification without \texttt{Mathlib} is practical at 14,565+ lines of code for nontrivial circuit-complexity and metacomplexity theorems, delivering sub-30-second clean-room kernel replay. Second, systematic negative results---when anchored to exact finite oracles, planted-defect guards, and forensic post-audits---delineate the exact failure modes of syntactic, static-semantic, and small-$n$ ($n = 4$) metacomplexity heuristics.
+
+We reiterate explicitly that super-linear $B_2$ circuit lower bounds $\omega(n)$, $\mathrm{NP}$-hardness of total $\mathrm{MCSP}$, crossing the Hardness Magnification threshold for general $B_2$ DAGs, and $\mathrm{P} \neq \mathrm{NP}$ remain strictly \texttt{OPEN}.
+
+\section*{Data and Code Availability}
+
+All 26 pure-\texttt{Init} Lean 4 source files, the standalone zero-\texttt{Mathlib} Lake project, independent \texttt{leanchecker --fresh} logs, the exact 65,536-function $n = 4$ $B_2$ table, the 32-obstruction falsification atlas, and SHA-256 manifests are publicly available without authentication at \url{https://github.com/Fundacion-de-Neurociencias/b2-capp-metacomplexity-lean4-dossier}. The open scientific verification coordination framework is publicly available at \url{https://github.com/Fundacion-de-Neurociencias/coresearcher}.
+
+\section*{Artificial Intelligence Transparency Disclosure}
+
+Autonomous verification orchestration and generative AI coding assistants were used to assist in drafting Lean 4 proof scripts, executing adversarial falsification harnesses, and preparing the LaTeX manuscript. Every formal theorem was independently machine-checked by the Lean 4 kernel (\texttt{leanchecker --fresh}), every numerical table was bound to deterministic SHA-256-verified artifacts, and the author holds full epistemic and intellectual responsibility for all claims and contents.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

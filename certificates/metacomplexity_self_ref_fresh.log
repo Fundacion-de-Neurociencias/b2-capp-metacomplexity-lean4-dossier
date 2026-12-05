@@ -1,0 +1,32 @@
+Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Host: mac_studio (M4 Max, ~/coresearcher-lean-work/lean/kernel-check)
+Date: 2026-12-05
+
+--- BUILD tc0_capp.MagnificationTransfer ---
+Built tc0_capp.MagnificationTransfer (1.0s)
+Build completed successfully (6 jobs, 0 warnings in MagnificationTransfer.lean).
+
+--- BUILD tc0_capp.B2MCSPLearningBridge ---
+Built tc0_capp.B2MCSPLearningBridge (171ms)
+Build completed successfully (16 jobs, 0 warnings in B2MCSPLearningBridge.lean).
+
+--- LEANCHECKER --FRESH tc0_capp.MagnificationTransfer ---
+real 26.03
+user 22.54
+sys 2.87
+exit_code 0
+
+--- LEANCHECKER --FRESH tc0_capp.B2MCSPLearningBridge ---
+real 26.29
+user 23.47
+sys 2.82
+exit_code 0
+
+--- PRINT AXIOMS ---
+'CoResearcher.TC0CAPP.Magnification.local_oracle_gate_cardinality_blowup' depends on axioms: [propext, Quot.sound]
+'CoResearcher.TC0CAPP.Magnification.choprs_concrete_n3_witness' depends on axioms: [propext, Quot.sound]
+'CoResearcher.TC0CAPP.Magnification.choprs_locality_obstruction_concrete' depends on axioms: [propext, Quot.sound]
+'CoResearcher.TC0CAPP.MCSPLearning.small_b2_decider_has_short_kt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.MCSPLearning.small_b2_decider_family_has_short_kt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.MCSPLearning.mcsp_decider_to_fast_global_capp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoResearcher.TC0CAPP.MCSPLearning.mcsp_decider_via_learning_to_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
