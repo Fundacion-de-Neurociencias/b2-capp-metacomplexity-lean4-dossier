@@ -9,3 +9,4 @@ import tc0_capp.WilliamsTransfer
 import tc0_capp.B2MCSPBridge
 import tc0_capp.MagnificationTransfer
 import tc0_capp.B2MCSPLearningBridge
+import tc0_capp.SpecSanity
